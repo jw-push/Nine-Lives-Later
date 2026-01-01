@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://17vqna0dno7c"]
+
+[node name="labyrinth" type="Node2D"]
