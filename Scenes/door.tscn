@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://x42upau7fjhg"]
+
+[ext_resource type="Script" uid="uid://bvvg5p17uhy0w" path="res://Scripts/door.gd" id="1_w6aom"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0e35"]
+size = Vector2(1.0196079, 1.0377358)
+
+[node name="Door" type="Node2D"]
+script = ExtResource("1_w6aom")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(51, 106)
+shape = SubResource("RectangleShape2D_p0e35")
+
+[node name="PopUp" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="PopUp"]
+offset_left = -4.0
+offset_top = -82.0
+offset_right = 4.0
+offset_bottom = -59.0
+theme_override_font_sizes/font_size = 12
+text = "E"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

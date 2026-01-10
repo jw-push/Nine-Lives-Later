@@ -1,12 +1,19 @@
 extends CharacterBody2D
 
-const SPEED = 130.0
-const JUMP_VELOCITY = -300.0
+@export var border_rect : TextureRect
+
+@onready var animated_sprite: AnimatedSprite2D = %sprite
+@onready var player_camera: Camera2D = $player_camera
+
+const SPEED = 250.0
+const JUMP_VELOCITY = -400.0
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-@onready var animated_sprite: AnimatedSprite2D = %sprite
+func _ready() -> void:
+	player_camera.border_rect = border_rect
+	player_camera.update_limits()
 
 func _physics_process(delta):
 	# Add the gravity.
