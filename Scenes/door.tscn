@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://x42upau7fjhg"]
+[gd_scene load_steps=4 format=3 uid="uid://x42upau7fjhg"]
 
 [ext_resource type="Script" uid="uid://bvvg5p17uhy0w" path="res://Scripts/door.gd" id="1_w6aom"]
+[ext_resource type="AudioStream" uid="uid://mkmxtql8au00" path="res://Sounds/minecraft-door-open.mp3" id="2_p0e35"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p0e35"]
 size = Vector2(1.0196079, 1.0377358)
@@ -24,6 +25,9 @@ offset_right = 4.0
 offset_bottom = -59.0
 theme_override_font_sizes/font_size = 12
 text = "E"
+
+[node name="DoorSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_p0e35")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

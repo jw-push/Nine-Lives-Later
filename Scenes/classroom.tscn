@@ -1,11 +1,15 @@
-[gd_scene load_steps=15 format=4 uid="uid://bp0n7mhpxcid8"]
+[gd_scene load_steps=21 format=4 uid="uid://bp0n7mhpxcid8"]
 
 [ext_resource type="Script" uid="uid://r507bk0wayij" path="res://Scripts/classroom.gd" id="1_46k8r"]
 [ext_resource type="Texture2D" uid="uid://jhvfdi2me7e8" path="res://Assets/tiles_room.jpeg" id="1_e2gld"]
 [ext_resource type="PackedScene" uid="uid://x42upau7fjhg" path="res://Scenes/door.tscn" id="2_gd8ya"]
+[ext_resource type="Texture2D" uid="uid://bh6v4i5m885wi" path="res://Assets/tiles_blood.jpeg" id="3_6ffwn"]
 [ext_resource type="PackedScene" uid="uid://qd68npy6pccu" path="res://Scenes/player.tscn" id="3_46k8r"]
+[ext_resource type="Texture2D" uid="uid://btcnc3rv0xpto" path="res://Assets/tile_door.jpeg" id="4_1e8o5"]
 [ext_resource type="Texture2D" uid="uid://betd3optgxyhc" path="res://Assets/Brechstange_V.1.png" id="5_46k8r"]
 [ext_resource type="PackedScene" uid="uid://8pqukwmg5ahg" path="res://Scenes/enemy.tscn" id="6_1ckb3"]
+[ext_resource type="AudioStream" uid="uid://mkmxtql8au00" path="res://Sounds/minecraft-door-open.mp3" id="9_3ppgh"]
+[ext_resource type="AudioStream" uid="uid://sgn4duwvlujc" path="res://Sounds/zombie-break-made-with-Voicemod.mp3" id="10_fn828"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6ffwn"]
 texture = ExtResource("1_e2gld")
@@ -216,9 +220,29 @@ texture = ExtResource("1_e2gld")
 14:11/0 = 0
 15:11/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ppgh"]
+texture = ExtResource("3_6ffwn")
+0:0/size_in_atlas = Vector2i(4, 12)
+0:0/0 = 0
+4:0/size_in_atlas = Vector2i(4, 12)
+4:0/0 = 0
+8:0/size_in_atlas = Vector2i(4, 12)
+8:0/0 = 0
+12:0/size_in_atlas = Vector2i(4, 12)
+12:0/0 = 0
+16:0/size_in_atlas = Vector2i(4, 12)
+16:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fn828"]
+texture = ExtResource("4_1e8o5")
+0:0/size_in_atlas = Vector2i(4, 12)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_1e8o5"]
 sources/0 = SubResource("TileSetAtlasSource_6ffwn")
 sources/1 = SubResource("TileSetAtlasSource_1e8o5")
+sources/2 = SubResource("TileSetAtlasSource_3ppgh")
+sources/3 = SubResource("TileSetAtlasSource_fn828")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3ppgh"]
 distance = -175.0
@@ -243,15 +267,17 @@ script = ExtResource("1_46k8r")
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_1e8o5")
 format = 2
+layer_0/tile_data = PackedInt32Array(393232, 262146, 0)
 
 [node name="Layer1" type="TileMapLayer" parent="TileMap"]
 use_parent_material = true
-tile_map_data = PackedByteArray("AAAAAAYAAAAIAAAAAAAEAAYAAAAAAAAAAAAIAAYAAAAIAAAAAAAMAAYAAAAIAAAAAAAQAAYAAAAIAAAAAAAUAAYAAAAEAAAAAAAYAAYAAAAIAAAAAAAcAAYAAAAIAAAAAAAgAAYAAAAIAAAAAAAkAAYAAAAIAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAYAAgAAAAAAAAAEAAYAAwAAAAAAAAAIAAYAAgAQAAAAAAAMAAYAAgAQAAAAAAAQAAYAAgAEAAAAAAAUAAYAAgAIAAAAAAAYAAYAAgAQAAAAAAAcAAYAAgAQAAAAAAAgAAYAAgAQAAAAAAAkAAYAAgAMAAAAAAA=")
 tile_set = SubResource("TileSet_1e8o5")
 
 [node name="Door" parent="." instance=ExtResource("2_gd8ya")]
 position = Vector2(71, 120)
 room_target = "res://Scenes/hallway.tscn"
+door_id = 4
 
 [node name="player" parent="." node_paths=PackedStringArray("border_rect") instance=ExtResource("3_46k8r")]
 position = Vector2(73, 128)
@@ -279,11 +305,11 @@ position = Vector2(620, 26)
 shape = SubResource("SegmentShape2D_3vrak")
 
 [node name="BorderRect" type="TextureRect" parent="."]
-visible = false
 offset_left = -22.0
 offset_top = -49.0
 offset_right = 617.0
 offset_bottom = 333.0
+mouse_filter = 2
 
 [node name="Crowbar" type="Sprite2D" parent="."]
 position = Vector2(592, 184)
@@ -303,9 +329,16 @@ position = Vector2(64, 112)
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerEnemy"]
-position = Vector2(179, 125)
+position = Vector2(510, 134)
 shape = SubResource("RectangleShape2D_1ckb3")
 debug_color = Color(0.5407029, 0.5676557, 0, 0.41960785)
+
+[node name="DoorSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_3ppgh")
+
+[node name="BreakSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_fn828")
+volume_db = -14.562
 
 [connection signal="ClassroomDoorTried" from="Door" to="." method="_on_door_classroom_door_tried"]
 [connection signal="body_entered" from="Crowbar/AreaCrowbar" to="." method="_on_area_crowbar_body_entered"]

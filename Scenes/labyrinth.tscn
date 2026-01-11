@@ -1,3 +1,403 @@
-[gd_scene format=3 uid="uid://17vqna0dno7c"]
+[gd_scene load_steps=22 format=4 uid="uid://17vqna0dno7c"]
+
+[ext_resource type="Texture2D" uid="uid://jhvfdi2me7e8" path="res://Assets/tiles_room.jpeg" id="1_mahoy"]
+[ext_resource type="Script" uid="uid://cp5b2q0w4hc5g" path="res://Scripts/labyrinth.gd" id="1_ty8re"]
+[ext_resource type="Texture2D" uid="uid://bh6v4i5m885wi" path="res://Assets/tiles_blood.jpeg" id="2_p7b1k"]
+[ext_resource type="Texture2D" uid="uid://btcnc3rv0xpto" path="res://Assets/tile_door.jpeg" id="3_38dcu"]
+[ext_resource type="Texture2D" uid="uid://bjtr7i1veokqa" path="res://Assets/tile_hole.jpeg" id="5_at01s"]
+[ext_resource type="PackedScene" uid="uid://x42upau7fjhg" path="res://Scenes/door.tscn" id="6_jdqt4"]
+[ext_resource type="Texture2D" uid="uid://c7a0q0l7023k0" path="res://Assets/wall.jpeg" id="6_l2y68"]
+[ext_resource type="Texture2D" uid="uid://b0pyv178qva8d" path="res://Assets/Wand-groes-Loch.png" id="7_dac4q"]
+[ext_resource type="PackedScene" uid="uid://qd68npy6pccu" path="res://Scenes/player.tscn" id="7_l2y68"]
+[ext_resource type="AudioStream" uid="uid://mkmxtql8au00" path="res://Sounds/minecraft-door-open.mp3" id="10_l2y68"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uh30x"]
+texture = ExtResource("1_mahoy")
+margins = Vector2i(1, 0)
+0:0/size_in_atlas = Vector2i(4, 12)
+0:0/0 = 0
+4:0/size_in_atlas = Vector2i(4, 12)
+4:0/0 = 0
+12:0/size_in_atlas = Vector2i(4, 12)
+12:0/0 = 0
+8:0/size_in_atlas = Vector2i(4, 12)
+8:0/next_alternative_id = 3
+8:0/0 = 0
+8:0/1 = 1
+8:0/2 = 2
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ty8re"]
+texture = ExtResource("1_mahoy")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+15:11/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_at01s"]
+texture = ExtResource("2_p7b1k")
+0:0/size_in_atlas = Vector2i(4, 12)
+0:0/0 = 0
+4:0/size_in_atlas = Vector2i(4, 12)
+4:0/0 = 0
+8:0/size_in_atlas = Vector2i(4, 12)
+8:0/0 = 0
+12:0/size_in_atlas = Vector2i(4, 12)
+12:0/0 = 0
+16:0/size_in_atlas = Vector2i(4, 12)
+16:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jdqt4"]
+texture = ExtResource("3_38dcu")
+0:0/size_in_atlas = Vector2i(4, 12)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dac4q"]
+texture = ExtResource("5_at01s")
+0:0/size_in_atlas = Vector2i(4, 12)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l2y68"]
+sources/0 = SubResource("TileSetAtlasSource_uh30x")
+sources/1 = SubResource("TileSetAtlasSource_ty8re")
+sources/2 = SubResource("TileSetAtlasSource_at01s")
+sources/5 = SubResource("TileSetAtlasSource_jdqt4")
+sources/7 = SubResource("TileSetAtlasSource_dac4q")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dac4q"]
+size = Vector2(42, 112)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e3bxe"]
+distance = -175.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_3yrv4"]
+a = Vector2(15, 4)
+b = Vector2(16, 195)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_l5k3b"]
+a = Vector2(-3, -17)
+b = Vector2(-3, 179)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdqt4"]
+size = Vector2(20, 121)
 
 [node name="labyrinth" type="Node2D"]
+script = ExtResource("1_ty8re")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_l2y68")
+format = 2
+layer_0/tile_data = PackedInt32Array(393232, 1048578, 0, 393236, 7, 0)
+
+[node name="Layer1" type="TileMapLayer" parent="TileMap"]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAYAAgAAAAAAAAAEAAYABQAAAAAAAAAIAAYAAgAQAAAAAAAMAAYAAgAMAAAAAAAQAAYAAgAQAAAAAAAUAAYABwAAAAAAAAAYAAYAAgAQAAAAAAAcAAYABwAAAAAAAAAgAAYAAgAQAAAAAAAkAAYABwAAAAAAAAA=")
+tile_set = SubResource("TileSet_l2y68")
+
+[node name="Holes" type="Node2D" parent="."]
+
+[node name="Hole1" type="Area2D" parent="Holes"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Holes/Hole1"]
+position = Vector2(331, 116)
+shape = SubResource("RectangleShape2D_dac4q")
+
+[node name="Hole2" type="Area2D" parent="Holes"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Holes/Hole2"]
+position = Vector2(457, 115)
+shape = SubResource("RectangleShape2D_dac4q")
+
+[node name="Hole3" type="Area2D" parent="Holes"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Holes/Hole3"]
+position = Vector2(584, 114)
+shape = SubResource("RectangleShape2D_dac4q")
+
+[node name="ColorRect" type="Sprite2D" parent="Holes"]
+visible = false
+position = Vector2(300, 106.5)
+scale = Vector2(1.8826979, 1.0677084)
+texture = ExtResource("6_l2y68")
+
+[node name="Number1" type="Label" parent="Holes/ColorRect"]
+visible = false
+offset_left = -50.4595
+offset_top = -52.917072
+offset_right = -10.459499
+offset_bottom = -29.917072
+text = "3"
+
+[node name="Number2" type="Label" parent="Holes/ColorRect"]
+visible = false
+offset_left = -1.5934525
+offset_top = 50.10731
+offset_right = 38.406548
+offset_bottom = 73.107315
+text = "1"
+
+[node name="Number3" type="Label" parent="Holes/ColorRect"]
+visible = false
+offset_left = 91.35826
+offset_top = -71.64878
+offset_right = 131.35826
+offset_bottom = -48.64878
+text = "4"
+
+[node name="HoleSprite" type="Sprite2D" parent="Holes"]
+visible = false
+position = Vector2(301, 104)
+texture = ExtResource("7_dac4q")
+
+[node name="HoleCamera" type="Camera2D" parent="Holes"]
+position = Vector2(301, 104)
+enabled = false
+
+[node name="Door" parent="." instance=ExtResource("6_jdqt4")]
+position = Vector2(72, 118)
+room_target = "res://Scenes/hallway.tscn"
+door_id = 5
+
+[node name="player" parent="." node_paths=PackedStringArray("border_rect") instance=ExtResource("7_l2y68")]
+position = Vector2(73, 114)
+border_rect = NodePath("../BorderRect")
+
+[node name="WorldBorders" type="Node2D" parent="."]
+
+[node name="WorldBorderBot" type="StaticBody2D" parent="WorldBorders"]
+collision_mask = 2
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorders/WorldBorderBot"]
+position = Vector2(1, 14)
+shape = SubResource("WorldBoundaryShape2D_e3bxe")
+
+[node name="WorldBorderLeft" type="StaticBody2D" parent="WorldBorders"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorders/WorldBorderLeft"]
+position = Vector2(-38, -3)
+shape = SubResource("SegmentShape2D_3yrv4")
+
+[node name="WorldBorderRight" type="StaticBody2D" parent="WorldBorders"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorders/WorldBorderRight"]
+position = Vector2(620, 26)
+shape = SubResource("SegmentShape2D_l5k3b")
+
+[node name="BorderRect" type="TextureRect" parent="."]
+offset_left = -22.0
+offset_top = -49.0
+offset_right = 617.0
+offset_bottom = 333.0
+metadata/_edit_lock_ = true
+
+[node name="CodeTrigger" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CodeTrigger"]
+position = Vector2(168, 117.5)
+shape = SubResource("RectangleShape2D_jdqt4")
+debug_color = Color(0.5277639, 0.57229203, 7.70092e-07, 0.41960785)
+
+[node name="DoorSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_l2y68")
+
+[connection signal="body_entered" from="Holes/Hole1" to="." method="_on_hole_1_body_entered"]
+[connection signal="body_exited" from="Holes/Hole1" to="." method="_on_hole_1_body_exited"]
+[connection signal="body_entered" from="Holes/Hole2" to="." method="_on_hole_2_body_entered"]
+[connection signal="body_exited" from="Holes/Hole2" to="." method="_on_hole_2_body_exited"]
+[connection signal="body_entered" from="Holes/Hole3" to="." method="_on_hole_3_body_entered"]
+[connection signal="body_exited" from="Holes/Hole3" to="." method="_on_hole_3_body_exited"]
+[connection signal="body_entered" from="CodeTrigger" to="." method="_on_code_trigger_body_entered"]

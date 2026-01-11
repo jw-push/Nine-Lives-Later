@@ -1,0 +1,199 @@
+[gd_scene load_steps=6 format=3 uid="uid://bl84bufcl1n6h"]
+
+[ext_resource type="Texture2D" uid="uid://kh306nfyctyd" path="res://Assets/Numpad_hochgescaled.png" id="1_dva7g"]
+[ext_resource type="Script" uid="uid://caom0m85vdb0h" path="res://Scripts/notepad.gd" id="2_ngpad"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ngpad"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gsgml"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dva7g"]
+
+[node name="Notepad" type="Sprite2D"]
+position = Vector2(62.5, 96.75)
+scale = Vector2(0.6510417, 0.6510417)
+texture = ExtResource("1_dva7g")
+script = ExtResource("2_ngpad")
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button1" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -56.44
+offset_top = -86.19999
+offset_right = -21.439999
+offset_bottom = -41.199993
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button2" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -9.104001
+offset_top = -87.22398
+offset_right = 25.896
+offset_bottom = -42.223988
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button3" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = 38.511997
+offset_top = -85.68799
+offset_right = 73.51199
+offset_bottom = -40.687992
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button4" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -56.719997
+offset_top = -31.927998
+offset_right = -21.719997
+offset_bottom = 13.072003
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button5" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -9.104001
+offset_top = -33.463993
+offset_right = 25.896
+offset_bottom = 11.536012
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button6" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = 38.511997
+offset_top = -31.927998
+offset_right = 73.51199
+offset_bottom = 13.072003
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button7" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -56.719997
+offset_top = 20.296001
+offset_right = -21.719997
+offset_bottom = 65.296005
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button8" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -9.104001
+offset_top = 21.831997
+offset_right = 25.896
+offset_bottom = 66.832
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button9" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = 38.511997
+offset_top = 20.296001
+offset_right = 73.51199
+offset_bottom = 65.296005
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="Button10" type="Button" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21400002
+anchor_top = 0.155
+anchor_right = -0.21400002
+anchor_bottom = 0.155
+offset_left = -9.104001
+offset_top = 74.056
+offset_right = 25.896
+offset_bottom = 119.056
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngpad")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_gsgml")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dva7g")
+
+[node name="CodeLabel" type="Label" parent="."]
+offset_left = -49.92
+offset_top = -122.495995
+offset_right = 48.383987
+offset_bottom = -99.495995
+text = "123"
+horizontal_alignment = 2
+
+[node name="NumBlocker" type="ColorRect" parent="."]
+visible = false
+offset_left = -82.175995
+offset_top = -87.168
+offset_right = 83.71199
+offset_bottom = 143.23198
+color = Color(1, 1, 1, 0)
+
+[connection signal="pressed" from="Buttons/Button1" to="." method="_on_button_1_pressed"]
+[connection signal="pressed" from="Buttons/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Buttons/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Buttons/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="Buttons/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="Buttons/Button6" to="." method="_on_button_6_pressed"]
+[connection signal="pressed" from="Buttons/Button7" to="." method="_on_button_7_pressed"]
+[connection signal="pressed" from="Buttons/Button8" to="." method="_on_button_8_pressed"]
+[connection signal="pressed" from="Buttons/Button9" to="." method="_on_button_9_pressed"]
+[connection signal="pressed" from="Buttons/Button10" to="." method="_on_button_10_pressed"]

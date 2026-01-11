@@ -1,10 +1,13 @@
-[gd_scene load_steps=12 format=4 uid="uid://bcj50hbon4w38"]
+[gd_scene load_steps=16 format=4 uid="uid://bcj50hbon4w38"]
 
 [ext_resource type="Script" uid="uid://na6rmjj3lomo" path="res://Scripts/hallway.gd" id="1_5dfa3"]
 [ext_resource type="PackedScene" uid="uid://qd68npy6pccu" path="res://Scenes/player.tscn" id="1_dclmn"]
 [ext_resource type="Texture2D" uid="uid://jhvfdi2me7e8" path="res://Assets/tiles_room.jpeg" id="2_amddq"]
 [ext_resource type="PackedScene" uid="uid://x42upau7fjhg" path="res://Scenes/door.tscn" id="4_cd346"]
 [ext_resource type="PackedScene" uid="uid://8pqukwmg5ahg" path="res://Scenes/enemy.tscn" id="5_i6vy2"]
+[ext_resource type="Texture2D" uid="uid://kh306nfyctyd" path="res://Assets/Numpad_hochgescaled.png" id="6_3lkww"]
+[ext_resource type="PackedScene" uid="uid://bl84bufcl1n6h" path="res://Scenes/notepad.tscn" id="7_4c7va"]
+[ext_resource type="AudioStream" uid="uid://mkmxtql8au00" path="res://Sounds/minecraft-door-open.mp3" id="8_kvw4f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i6vy2"]
 texture = ExtResource("2_amddq")
@@ -230,17 +233,20 @@ b = Vector2(16, 195)
 a = Vector2(-3, -17)
 b = Vector2(-3, 179)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c7va"]
+size = Vector2(20, 107)
+
 [node name="hallway" type="Node2D"]
 script = ExtResource("1_5dfa3")
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_cd346")
 format = 2
-layer_0/tile_data = PackedInt32Array(458712, 524288, 0, 458708, 262144, 0, 458704, 524288, 0, 458741, 524288, 0, 458742, 524288, 0, 458743, 524288, 0, 458745, 524288, 0)
+layer_0/tile_data = PackedInt32Array(458712, 524288, 0, 458708, 262144, 0, 458704, 524288, 0, 458741, 524288, 0, 458742, 524288, 0, 458743, 524288, 0, 458745, 524288, 0, 458724, 0, 0, 393244, 524288, 0)
 
 [node name="Layer1" type="TileMapLayer" parent="TileMap"]
 use_parent_material = true
-tile_map_data = PackedByteArray("AAD0/wYAAAAEAAAAAAD4/wYAAAAAAAAAAAD8/wYAAAAIAAAAAAAAAAYAAAAIAAAAAAAEAAYAAAAEAAAAAAAIAAYAAAAMAAAAAAAMAAYAAAAIAAAAAAAQAAYAAAAIAAAAAAAUAAYAAAAEAAAAAAAYAAYAAAAIAAAAAAAcAAYAAAAMAAAAAAAgAAYAAAAIAAAAAADs/wYAAAAIAAAAAADo/wYAAAAIAAAAAADk/wYAAAAMAAAAAADg/wYAAAAIAAAAAADc/wYAAAAIAAAAAAAkAAYAAAAIAAAAAADw/wYAAAAIAAAAAAA=")
+tile_map_data = PackedByteArray("AAD0/wYAAAAEAAAAAAD4/wYAAAAMAAAAAAD8/wYAAAAIAAAAAAAAAAYAAAAIAAAAAAAEAAYAAAAEAAAAAAAIAAYAAAAAAAAAAAAMAAYAAAAIAAAAAAAQAAYAAAAIAAAAAAAUAAYAAAAEAAAAAAAYAAYAAAAIAAAAAAAcAAYAAAAIAAAAAAAgAAYAAAAIAAAAAADs/wYAAAAIAAAAAADo/wYAAAAIAAAAAADk/wYAAAAAAAAAAADg/wYAAAAIAAAAAADc/wYAAAAIAAAAAAAkAAYAAAAIAAAAAADw/wYAAAAIAAAAAAA=")
 tile_set = SubResource("TileSet_cd346")
 
 [node name="BorderRect" type="TextureRect" parent="."]
@@ -276,15 +282,73 @@ position = Vector2(620, 26)
 shape = SubResource("SegmentShape2D_cd346")
 
 [node name="Enemy" parent="." instance=ExtResource("5_i6vy2")]
-position = Vector2(-752, 108)
+position = Vector2(-572, 109)
 
 [node name="Node" type="Node" parent="."]
 
-[node name="Door" parent="Node" instance=ExtResource("4_cd346")]
-position = Vector2(-119, 120)
-room_target = "res://Scenes/classroom.tscn"
+[node name="Door1" parent="Node" instance=ExtResource("4_cd346")]
+position = Vector2(-428.28, 119)
+scale = Vector2(1.48, 1)
+room_target = "asdad"
+door_id = 1
+
+[node name="ColorRect" type="ColorRect" parent="Node/Door1"]
+visible = false
+offset_left = -26.16218
+offset_top = -55.0
+offset_right = 9.648642
+offset_bottom = 52.0
+color = Color(0, 0, 0, 1)
 
 [node name="Door2" parent="Node" instance=ExtResource("4_cd346")]
-position = Vector2(-437, 119)
+position = Vector2(-117, 118)
+room_target = "res://Scenes/labyrinth.tscn"
+door_id = 2
 
-[connection signal="BrokenDoorTried" from="Node/Door2" to="." method="_on_door_2_broken_door_tried"]
+[node name="Door3" parent="Node" instance=ExtResource("4_cd346")]
+position = Vector2(138, 119)
+room_target = "res://Scenes/classroom.tscn"
+door_id = 3
+
+[node name="NumpadHochgescaled" type="Sprite2D" parent="."]
+position = Vector2(-398.99997, 116)
+scale = Vector2(0.091145776, 0.091145776)
+texture = ExtResource("6_3lkww")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = -637.0
+offset_right = -223.0
+offset_bottom = 201.0
+color = Color(0.08468992, 0.08468992, 0.08468992, 1)
+
+[node name="Notepad" parent="." instance=ExtResource("7_4c7va")]
+visible = false
+position = Vector2(-437.5, 109.75)
+
+[node name="FadeRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+offset_left = -800.0
+offset_top = -169.0
+offset_right = 657.0
+offset_bottom = 342.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="TriggerEnemy" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerEnemy"]
+position = Vector2(-338, 124)
+shape = SubResource("RectangleShape2D_4c7va")
+debug_color = Color(0.5407029, 0.5676557, 0, 0.41960785)
+
+[node name="DoorSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_kvw4f")
+
+[connection signal="BrokenDoorTried" from="Node/Door1" to="." method="_on_door_2_broken_door_tried"]
+[connection signal="NumpadDoorTried" from="Node/Door1" to="." method="_on_door_2_numpad_door_tried"]
+[connection signal="CorrectCode" from="Notepad" to="." method="_on_notepad_correct_code"]
+[connection signal="body_entered" from="TriggerEnemy" to="." method="_on_trigger_enemy_body_entered"]
